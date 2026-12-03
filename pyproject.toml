@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dice-roller"
+dynamic = ["version"]
+description = "Simple dice roller with a dual-interface"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.0.0",
+    "rich>=13.0.0",
+    "matplotlib>=3.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+dice-roller = "dice_roller.cli:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "dice_roller.__version__"}
